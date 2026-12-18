@@ -62,6 +62,10 @@ h1 .lens{width:20px;height:20px;color:var(--muted);margin-left:2px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .live{position:absolute;left:8px;top:8px;background:rgba(10,16,22,.72);color:#fff;font-size:11px;letter-spacing:.06em;padding:2px 7px;border-radius:4px;display:flex;gap:6px;align-items:center}
 .shot .live i{width:6px;height:6px;border-radius:50%;background:#ff4d4d}
+.shot .live .no,.tile.off .live .on{display:none}
+.tile.off .live .no{display:inline}
+.tile.off .live i{background:#8a8a90}
+.tile.off .cap{color:var(--muted)}
 .cap{padding:9px 12px;font-size:14px;font-weight:550}
 dialog{border:0;padding:0;background:#000;color:#fff;width:min(96vw,1400px);border-radius:10px;overflow:hidden}
 dialog::backdrop{background:rgba(5,9,13,.82)}
@@ -196,8 +200,8 @@ function render(){
       const i=flat.push({r,c})-1;
       const shot=el('div',{class:'shot'},el('span',{text:'Select for live view'}));
       if(c.thumb){const im=el('img',{alt:`${r.name} ${c.name} snapshot`,loading:'lazy',referrerpolicy:'no-referrer','data-src':c.thumb,src:bust(c.thumb)});
-        im.addEventListener('error',()=>im.remove()); shot.append(im);}
-      shot.append(el('span',{class:'live'},el('i'),'LIVE'));
+        im.addEventListener('error',()=>{im.hidden=true;im.closest('.tile')?.classList.add('off')}); im.addEventListener('load',()=>{im.hidden=false;im.closest('.tile')?.classList.remove('off')}); shot.append(im);}
+      shot.append(el('span',{class:'live'},el('i'),el('span',{class:'on',text:'LIVE'}),el('span',{class:'no',text:'OFFLINE'})));
       grid.append(el('button',{class:'tile',onclick(){open(i)}},shot,el('div',{class:'cap',text:c.name})));
     }
     const head=el('div',{class:'rh'},
