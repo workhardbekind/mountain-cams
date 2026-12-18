@@ -1,0 +1,10 @@
+﻿services:
+  mountain-cams:
+    image: nginx:alpine
+    container_name: mountain-cams
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "8848:80"
+    volumes:
+      - ./www:/usr/share/nginx/html:ro

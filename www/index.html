@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mountain Cams</title>
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141415'/%3E%3Cpath d='M4 24 13 9l5 8 3-4 7 11z' fill='%23e8f1f8'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#141415; --panel:rgba(27,27,29,.86); --ink:#f2f2f3; --muted:#9a9aa1; --line:#2c2c30;
+  --accent:#f36117; --chip:#222225; --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter","Segoe UI",system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(20,20,21,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1500px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+h1{font-size:18px;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:10px;font-weight:650}
+h1 svg{width:26px;height:26px}
+.meta{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1px solid transparent;background:var(--chip);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.tile:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1500px;margin:0 auto;padding:8px 20px 60px}
+section{margin-top:26px}
+.rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rh h2{font-size:17px;margin:0;font-weight:650}
+.rh .where{color:var(--muted);font-size:13px}
+.rh a{margin-left:auto;color:var(--accent);font-size:13px;text-decoration:none}
+.rh a:hover{text-decoration:underline}
+.wx{display:flex;gap:8px 18px;flex-wrap:wrap;margin:-4px 0 12px 54px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:19px}
+.wx b{color:var(--ink);font-weight:600}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,20,21,.62),rgba(20,20,21,.78)),url(bg.webp) center/cover no-repeat}
+.tile,.chip,.iconbtn{backdrop-filter:blur(6px)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,footer{position:relative}
+main,footer{z-index:1}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.rh .ic{width:20px;height:20px;color:var(--muted);align-self:center}
+.wx span{display:inline-flex;align-items:center;gap:6px}
+.wx .cold{color:#8fd0ff}
+h1 .lens{width:20px;height:20px;color:var(--muted);margin-left:2px}
+.trail{display:inline-flex;gap:5px;align-items:center;margin-left:4px}
+.trail i{display:block;width:9px;height:9px}
+.trail .g{background:#3fb950;border-radius:50%}
+.trail .b{background:#4c8dff}
+.trail .k{background:#000;box-shadow:0 0 0 1.5px #e8e8ea;transform:rotate(45deg) scale(.8)}
+.iconbtn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.iconbtn[aria-pressed=false]{color:var(--muted)}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.star{border:0;background:none;padding:0 2px;font-size:16px;color:var(--muted);line-height:1}
+.star[aria-pressed=true]{color:#e3a008}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.tile{display:block;width:100%;text-align:left;padding:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:transform .12s ease}
+.tile:hover{transform:translateY(-2px)}
+.shot{position:relative;aspect-ratio:16/9;background:#0c141c;display:grid;place-items:center;color:#93a4b4;font-size:13px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .live{position:absolute;left:8px;top:8px;background:rgba(10,16,22,.72);color:#fff;font-size:11px;letter-spacing:.06em;padding:2px 7px;border-radius:4px;display:flex;gap:6px;align-items:center}
+.shot .live i{width:6px;height:6px;border-radius:50%;background:#ff4d4d}
+.cap{padding:9px 12px;font-size:14px;font-weight:550}
+dialog{border:0;padding:0;background:#000;color:#fff;width:min(96vw,1400px);border-radius:10px;overflow:hidden}
+dialog::backdrop{background:rgba(5,9,13,.82)}
+.dh{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0f1720;font-size:14px}
+.dh b{font-weight:600}
+.dh span{color:#9fb0bf}
+.dh .sp{margin-left:auto}
+.x{border:1px solid #2a3a49;background:#16212c;color:#fff;border-radius:6px;padding:4px 10px;font-size:13px}
+.frame{aspect-ratio:16/9;max-height:82vh;width:100%;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+footer{max-width:1500px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M2.8 11l3.4-.9-.9-3.4M21.2 13l-3.4.9.9 3.4M5.3 17.3l.9-3.4-3.4-.9M18.7 6.7l-.9 3.4 3.4.9"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v8"/></symbol>
+<symbol id="i-lift" viewBox="0 0 24 24"><path d="M2 6 22 3M12 4.5V11M8 11h8M8 11v6h8v-6M6.5 17h11M9.5 17v3M14.5 17v3"/></symbol>
+<symbol id="i-skis" viewBox="0 0 24 24"><path d="M5 3c-1 0-1.5 1-1 2l13 16M19 3c1 0 1.5 1 1 2L7 21M9.5 12.5l5 0"/></symbol>
+<symbol id="i-lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M8.6 9.2a4.4 4.4 0 0 1 2.2-1.6"/></symbol>
+</defs></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header><div class="bar">
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 12 8l6 10 3-5 9 13z" fill="currentColor"/><path d="m12 8 3.2 5.4-2.1 1.6-2-1.2-2 1.6z" fill="var(--bg)"/></svg>Mountain Cams<svg class="ic lens" aria-hidden="true"><use href="#i-lens"/></svg></h1>
+  <span class="meta" id="meta"></span>
+  <div class="chips" id="chips" role="group" aria-label="Filter by region"></div>
+  <button class="iconbtn" id="snowbtn" aria-pressed="true" title="Toggle snowfall"><svg class="ic"><use href="#i-flake"/></svg>Snow</button>
+</div></header>
+<main id="main"></main>
+<footer>Snapshots refresh every 60 seconds. Select a camera for the live feed. Feeds belong to the resorts and their camera providers. Temperature and forecast snowfall are model estimates from Open-Meteo.</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><b id="dt"></b><span id="ds"></span><span class="sp"></span>
+    <button class="x" id="prev" aria-label="Previous camera">&larr;</button>
+    <button class="x" id="next" aria-label="Next camera">&rarr;</button>
+    <button class="x" id="close">Close</button></div>
+  <div class="frame" id="frame"></div>
+</dialog>
+
+<script>
+// thumb/live builders per camera provider
+const rc  = (slug, stream) => ({live:`https://www.resortcams.com/webcams/${slug}/iframe/?autoplay=1`,
+                                thumb: stream ? `https://preview.resortcams.com/thumbnail?application=live&streamname=${stream}.stream&size=1280x720` : null});
+const br  = id => ({live:`https://player.brownrice.com/embed/${id}`, thumb:`https://player.brownrice.com/snapshot/${id}`});
+const ipc = a  => ({live:`https://g1.ipcamlive.com/player/player.php?alias=${a}&mute=1&autoplay=1`, thumb:`https://ipcamlive.com/player/snapshot.php?alias=${a}`});
+const cam = (name, src, thumb) => ({name, ...src, ...(thumb ? {thumb} : {})});
+
+const RESORTS = [
+ {id:'whitetail', name:'Whitetail', where:'Mercersburg, PA', region:'PA', tag:'Epic',
+  site:'https://www.skiwhitetail.com/the-mountain/mountain-conditions/mountain-cams.aspx',
+  cams:[cam('Summit',br('whitetailsummit')), cam("Expert's Choice",br('whitetail2')), cam('Learning Area / Snowpark',br('whitetaillearning')), cam('Snow Tubing',br('whitetail1'))]},
+ {id:'liberty', name:'Liberty Mountain', where:'Fairfield, PA', region:'PA', tag:'Epic',
+  site:'https://www.libertymountainresort.com/the-mountain/mountain-conditions/mountain-cams.aspx',
+  cams:[cam('Summit',br('libertysummit')), cam('Alpine Base',br('libertyalpinebase')), cam('Backside',br('libertybackside')), cam('Learning Area',br('libertymountaintlc')), cam('Courtyard',br('libertyiceskate1')), cam('Boulder Ridge Tubing',br('libertytubing'))]},
+ {id:'roundtop', name:'Roundtop', where:'Lewisberry, PA', region:'PA', tag:'Epic',
+  site:'https://www.skiroundtop.com/the-mountain/mountain-conditions/mountain-cams.aspx',
+  cams:[cam('Mountain',br('roundtop1')), cam('Discovery',br('roundtopdisco')), cam('J-Bar',br('roundtopjbar'))]},
+ {id:'wisp', name:'Wisp', where:'McHenry, MD', region:'MD',
+  site:'https://www.wispresort.com/mountain-report-cams/',
+  cams:[cam('Mountain',rc('wisp','wispresort')), cam('Mountain Park',rc('wisp-resort-mountain-park','wispresortmountainpark'))]},
+ {id:'bryce', name:'Bryce', where:'Basye, VA', region:'VA',
+  site:'https://bryceresort.com/',
+  cams:[cam('Base',rc('bryce-resort','bryceresort'))]},
+ {id:'massanutten', name:'Massanutten', where:'McGaheysville, VA', region:'VA',
+  site:'https://www.massresort.com/snow-sports/conditions-webcams/',
+  cams:[cam('Summit',rc('massanutten-resort-summit-cam','massresort3')), cam('Slopes',rc('massanutten','massresort2')), cam('Base',rc('massanutten-base','massresort1'))]},
+ {id:'wintergreen', name:'Wintergreen', where:'Nellysford, VA', region:'VA',
+  site:'https://www.wintergreenresort.com/mountain-report-cams/',
+  cams:[cam('Mountain',rc('wintergreen','wintergreen1')), cam('Slopeside',rc('wintergreen-slopeside','wintergreen3')), cam('Blue Ridge Express',rc('wintergreen-blue-ridge-express','wintergreen2'))]},
+ {id:'homestead', name:'The Homestead', where:'Hot Springs, VA', region:'VA',
+  site:'https://www.resortcams.com/webcams/homestead/',
+  cams:[cam('Ski Area',rc('homestead','homestead'))]},
+ {id:'timberline', name:'Timberline', where:'Davis, WV', region:'WV',
+  site:'https://timberlinemountain.com/snow-cams/',
+  cams:[cam('Summit',rc('timberline-mountain-summit')), cam('Base',rc('timberline'))]},
+ {id:'canaan', name:'Canaan Valley', where:'Davis, WV', region:'WV',
+  site:'https://www.canaanresort.com/resort-webcam',
+  cams:[cam('Base Area',ipc('6911368c776d3')), cam('Midstation',ipc('689fab99423ec')), cam('Tube Park',ipc('67588ef2adde5'))]},
+ {id:'snowshoe', name:'Snowshoe', where:'Snowshoe, WV', region:'WV',
+  site:'https://www.snowshoemtn.com/the-mountain/webcams',
+  cams:[cam('Skidder Slope / Village',rc('snowshoe-mountain-skidder-slope'),'https://preview.resortcams.com/snowshoe?streamname=skidder'),
+        cam('Boathouse',rc('snowshoe-boathouse'),'https://preview.resortcams.com/snowshoe?streamname=boathouse')]},
+ {id:'winterplace', name:'Winterplace', where:'Ghent, WV', region:'WV',
+  site:'https://www.resortcams.com/webcams/winterplace/',
+  cams:[cam('Mountain',rc('winterplace','winterplace')), cam('Resort Center',rc('winterplace-resort-center','winterplace3'))]},
+];
+
+const GEO = {whitetail:[39.7418,-77.9333], liberty:[39.7636,-77.3753], roundtop:[40.1095,-76.9277], wisp:[39.5570,-79.3630],
+  bryce:[38.8176,-78.7653], massanutten:[38.4090,-78.7560], wintergreen:[37.9140,-78.9440], homestead:[37.9960,-79.8300],
+  timberline:[39.0420,-79.3990], canaan:[39.0230,-79.4640], snowshoe:[38.4100,-79.9940], winterplace:[37.5940,-81.1180]};
+let WX = {};
+async function loadWx(){
+  const ids = RESORTS.map(r=>r.id).filter(id=>GEO[id]);
+  const u = 'https://api.open-meteo.com/v1/forecast?latitude='+ids.map(i=>GEO[i][0])+'&longitude='+ids.map(i=>GEO[i][1])
+    +'&current=temperature_2m&daily=snowfall_sum&forecast_days=5&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York';
+  try{
+    const d = [].concat(await (await fetch(u,{referrerPolicy:'no-referrer'})).json());
+    ids.forEach((id,i)=>{ const x=d[i]; if(!x||!x.current) return;
+      WX[id] = {t:Math.round(x.current.temperature_2m), snow:(x.daily.snowfall_sum||[]).reduce((a,b)=>a+(b||0),0)}; });
+    paintWx();
+  }catch(e){}
+}
+function paintWx(){
+  document.querySelectorAll('.wx[data-id]').forEach(n=>{ const w=WX[n.dataset.id]; if(!w) return;
+    const s = w.snow<0.05 ? '0' : w.snow.toFixed(1);
+    n.replaceChildren(el('span',{class:w.t<=32?'cold':''},ic('temp'),'Now ',el('b',{text:w.t+'°F'})), el('span',{},ic('flake'),'Next 5 days ',el('b',{text:s+'″ snow'}))); });
+}
+setInterval(loadWx, 15*60000);
+const ic = n => { const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','ic'); s.setAttribute('aria-hidden','true'); const u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+n); s.append(u); return s; };
+const $ = s => document.querySelector(s);
+const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
+let region = store.get('mc.region','All');
+let favs = new Set(store.get('mc.favs',[]));
+let flat = [], idx = 0;
+const bust = u => u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now()/60000);
+const el = (t,a={},...kids)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}e.append(...kids);return e};
+
+function chips(){
+  const c=$('#chips'); c.replaceChildren();
+  for(const r of ['All','★','PA','MD','VA','WV'])
+    c.append(el('button',{class:'chip','aria-pressed':String(region===r),text:r==='★'?'★ Favorites':r,onclick(){region=r;store.set('mc.region',r);chips();render()}}));
+}
+function render(){
+  const main=$('#main'); main.replaceChildren(); flat=[];
+  const list=RESORTS.filter(r=>region==='All'||(region==='★'?favs.has(r.id):r.region===region))
+                    .sort((a,b)=>favs.has(b.id)-favs.has(a.id));
+  if(!list.length) main.append(el('p',{class:'meta',style:'margin-top:40px',text:'No favorites yet — star a resort to pin it here.'}));
+  for(const r of list){
+    const grid=el('div',{class:'grid'});
+    for(const c of r.cams){
+      const i=flat.push({r,c})-1;
+      const shot=el('div',{class:'shot'},el('span',{text:'Select for live view'}));
+      if(c.thumb){const im=el('img',{alt:`${r.name} ${c.name} snapshot`,loading:'lazy',referrerpolicy:'no-referrer','data-src':c.thumb,src:bust(c.thumb)});
+        im.addEventListener('error',()=>im.remove()); shot.append(im);}
+      shot.append(el('span',{class:'live'},el('i'),'LIVE'));
+      grid.append(el('button',{class:'tile',onclick(){open(i)}},shot,el('div',{class:'cap',text:c.name})));
+    }
+    const head=el('div',{class:'rh'},
+      el('button',{class:'star','aria-pressed':String(favs.has(r.id)),'aria-label':`Favorite ${r.name}`,text:favs.has(r.id)?'★':'☆',onclick(){favs.has(r.id)?favs.delete(r.id):favs.add(r.id);store.set('mc.favs',[...favs]);render()}}),
+      ic('lift'), el('h2',{text:r.name}), el('span',{class:'where',text:r.where}));
+    if(r.tag) head.append(el('span',{class:'tag',text:r.tag}));
+    head.append(el('a',{href:r.site,target:'_blank',rel:'noopener',text:'Resort cams ↗'}));
+    main.append(el('section',{},head,el('div',{class:'wx','data-id':r.id,'aria-label':`${r.name} weather`}),grid));
+  }
+  stamp(); paintWx();
+}
+function stamp(){ $('#meta').textContent = `${flat.length} cams · updated ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`; }
+function refresh(){ if(document.hidden) return; document.querySelectorAll('img[data-src]').forEach(im=>{im.src=bust(im.dataset.src)}); stamp(); }
+setInterval(refresh,60000); document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+
+const dlg=$('#dlg');
+function open(i){
+  idx=(i+flat.length)%flat.length; const {r,c}=flat[idx];
+  $('#dt').textContent=r.name; $('#ds').textContent=c.name;
+  $('#frame').replaceChildren(el('iframe',{src:c.live,title:`${r.name} ${c.name} live`,allow:'autoplay; fullscreen',allowfullscreen:'',referrerpolicy:'strict-origin-when-cross-origin'}));
+  if(!dlg.open) dlg.showModal();
+}
+$('#close').onclick=()=>dlg.close(); $('#prev').onclick=()=>open(idx-1); $('#next').onclick=()=>open(idx+1);
+dlg.addEventListener('close',()=>$('#frame').replaceChildren());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return; if(e.key==='ArrowLeft')open(idx-1); if(e.key==='ArrowRight')open(idx+1);});
+chips(); render(); loadWx();
+
+// snowfall
+(()=>{
+  const cv=$('#snow'), cx=cv.getContext('2d'), btn=$('#snowbtn');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on=store.get('mc.snow', !calm), flakes=[], W=0, H=0, raf=0, last=0;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0);
+    const n=Math.min(140,Math.round(W*H/14000)); flakes=Array.from({length:n},()=>mk(true));};
+  const mk=init=>({x:Math.random()*W, y:init?Math.random()*H:-6, r:.8+Math.random()*2.2, v:18+Math.random()*42, p:Math.random()*6.28, a:.25+Math.random()*.55});
+  const tick=t=>{ const dt=Math.min(.05,(t-last)/1000||0); last=t; cx.clearRect(0,0,W,H); cx.fillStyle='#fff';
+    for(const f of flakes){ f.y+=f.v*dt; f.p+=dt; f.x+=Math.sin(f.p)*12*dt+6*dt; if(f.y>H+6||f.x>W+6) Object.assign(f,mk(false), f.x>W+6?{x:-4,y:Math.random()*H}:{});
+      cx.globalAlpha=f.a; cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.283); cx.fill(); }
+    raf=requestAnimationFrame(tick); };
+  const set=()=>{ btn.setAttribute('aria-pressed',String(on)); cancelAnimationFrame(raf); cx.clearRect(0,0,W,H); if(on&&!document.hidden){last=performance.now(); raf=requestAnimationFrame(tick);} };
+  btn.onclick=()=>{on=!on; store.set('mc.snow',on); set();};
+  addEventListener('resize',()=>{size();}); document.addEventListener('visibilitychange',set);
+  size(); set();
+})();
+</script>
+</body>
+</html>
