@@ -52,6 +52,8 @@ main,footer{z-index:1}
 .rh .ic{width:20px;height:20px;color:var(--muted);align-self:center}
 .wx span{display:inline-flex;align-items:center;gap:6px}
 .wx .cold{color:#8fd0ff}
+.meter{display:inline-block;width:46px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:#3fb950}
 h1 .lens{width:20px;height:20px;color:var(--muted);margin-left:2px}
 .trail{display:inline-flex;gap:5px;align-items:center;margin-left:4px}
 .trail i{display:block;width:9px;height:9px}
@@ -146,7 +148,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
   <button class="iconbtn" id="snowbtn" aria-pressed="true" title="Toggle snowfall"><svg class="ic"><use href="#i-flake"/></svg>Snow</button>
 </div></header>
 <main id="main"></main>
-<footer>Snapshots refresh every 60 seconds. Select a camera for the live feed. Feeds belong to the resorts and their camera providers. Temperature and forecast snowfall are model estimates from Open-Meteo.</footer>
+<footer>Snapshots refresh every 60 seconds. Select a camera for the live feed. Feeds belong to the resorts and their camera providers. Temperature and forecast snowfall are model estimates from Open-Meteo. Open trail counts come from OnTheSnow and can lag the resorts' own reports.</footer>
 
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh"><b id="dt"></b><span id="ds"></span><span class="sp"></span>
@@ -219,12 +221,27 @@ async function loadWx(){
     paintWx();
   }catch(e){}
 }
-function paintWx(){
-  document.querySelectorAll('.wx[data-id]').forEach(n=>{ const w=WX[n.dataset.id]; if(!w) return;
-    const s = w.snow<0.05 ? '0' : w.snow.toFixed(1);
-    n.replaceChildren(el('span',{class:w.t<=32?'cold':''},ic('temp'),'Now ',el('b',{text:w.t+'°F'})), ...(w.h==null?[]:[el('span',{},ic('drop'),'Humidity ',el('b',{text:Math.round(w.h)+'%'}))]), el('span',{},ic('flake'),'Next 5 days ',el('b',{text:s+'″ snow'}))); });
+// share of each resort that is open: conditions.json is written by tools/update-conditions.py (optional)
+let COND = {};
+async function loadCond(){
+  try{ const d = await (await fetch('conditions.json?t='+Math.floor(Date.now()/300000))).json(); COND = d.resorts||{}; paintWx(); }catch(e){}
 }
-setInterval(loadWx, 15*60000);
+function openBit(c){
+  if(!c || Date.now()/1000-c.at > 36*3600) return [];
+  const trails = c.runsOpen!=null && c.runsTotal>0;   // fall back to lifts when a resort reports no trail count
+  const o = trails?c.runsOpen:c.liftsOpen, t = trails?c.runsTotal:c.liftsTotal;
+  if(o==null || !t) return [];
+  const p = o ? Math.max(1,Math.round(100*o/t)) : 0;
+  const when = !o && /^open/i.test(c.note||'') ? ' · '+c.note[0].toLowerCase()+c.note.slice(1) : '';
+  return [el('span',{},ic('skis'),'Open ',el('b',{text:p+'%'}),el('i',{class:'meter','aria-hidden':'true'},el('i',{style:`width:${p}%`})),`${o}/${t} ${trails?'trails':'lifts'}${when}`)];
+}
+function paintWx(){
+  document.querySelectorAll('.wx[data-id]').forEach(n=>{ const w=WX[n.dataset.id], bits=openBit(COND[n.dataset.id]);
+    if(w){ const s = w.snow<0.05 ? '0' : w.snow.toFixed(1);
+      bits.push(el('span',{class:w.t<=32?'cold':''},ic('temp'),'Now ',el('b',{text:w.t+'°F'})), ...(w.h==null?[]:[el('span',{},ic('drop'),'Humidity ',el('b',{text:Math.round(w.h)+'%'}))]), el('span',{},ic('flake'),'Next 5 days ',el('b',{text:s+'″ snow'}))); }
+    if(bits.length) n.replaceChildren(...bits); });
+}
+setInterval(loadWx, 15*60000); setInterval(loadCond, 10*60000);
 const ic = n => { const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','ic'); s.setAttribute('aria-hidden','true'); const u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+n); s.append(u); return s; };
 const $ = s => document.querySelector(s);
 const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
@@ -259,7 +276,7 @@ function render(){
       ic('lift'), el('h2',{text:r.name}), el('span',{class:'where',text:r.where}));
     if(r.tag) head.append(el('span',{class:'tag',text:r.tag}));
     head.append(el('a',{href:r.site,target:'_blank',rel:'noopener',text:'Resort cams ↗'}));
-    main.append(el('section',{},head,el('div',{class:'wx','data-id':r.id,'aria-label':`${r.name} weather`}),grid));
+    main.append(el('section',{},head,el('div',{class:'wx','data-id':r.id,'aria-label':`${r.name} conditions`}),grid));
   }
   stamp(); paintWx();
 }
@@ -278,7 +295,7 @@ $('#close').onclick=()=>dlg.close(); $('#prev').onclick=()=>open(idx-1); $('#nex
 dlg.addEventListener('close',()=>$('#frame').replaceChildren());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener('keydown',e=>{if(!dlg.open)return; if(e.key==='ArrowLeft')open(idx-1); if(e.key==='ArrowRight')open(idx+1);});
-chips(); render(); loadWx();
+chips(); render(); loadWx(); loadCond();
 
 // parallax: the backdrop drifts slower than the page, and nearer snowflakes move more with the scroll
 (()=>{

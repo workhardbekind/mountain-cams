@@ -1,3 +1,4 @@
 ﻿www/bg.webp
 *.bak*
-
+www/conditions.json
+www/*.tmp

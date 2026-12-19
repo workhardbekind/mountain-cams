@@ -13,11 +13,14 @@ A single-page dashboard that puts the live mountain cameras for Mid-Atlantic ski
   the arrow keys step between cameras.
 - Current temperature and the next five days of forecast snowfall for each resort, from
   [Open-Meteo](https://open-meteo.com/) (model estimates, refreshed every 15 minutes).
+- How much of each resort is open: the percentage and count of open trails (lifts where a resort
+  gives no trail count), or the opening date before the season starts. See "Percent open" below.
 - Region filters, favorites (kept in the browser) and an optional snowfall animation.
 
 ## How it works
 
-Everything is in `www/index.html`: no build step, no backend, no dependencies. The page embeds each
+The page is `www/index.html`: no build step, no dependencies, and no backend beyond the optional
+conditions script. The page embeds each
 camera provider's own player and hotlinks its snapshot image, so the feeds stay with their owners:
 
 | Provider | Resorts |
@@ -31,6 +34,20 @@ coordinates to `GEO` for weather.
 
 The page looks for an optional backdrop at `www/bg.webp`. It is not included in this repository;
 drop in any image you have the rights to use, or leave it out for a plain dark background.
+
+## Percent open
+
+Browsers can't read the snow reports directly, so a small script collects them:
+
+```sh
+python3 tools/update-conditions.py
+```
+
+It reads the [OnTheSnow](https://www.onthesnow.com/) state snow-report tables and writes
+`www/conditions.json` (not committed), which the page picks up on its own. Run it on a schedule;
+every 30 minutes is plenty. It needs only Python 3. Without the file the page simply leaves the
+figure out, and numbers older than 36 hours are hidden. To add a resort, add its OnTheSnow path to
+`RESORTS` in the script.
 
 ## Run it
 
