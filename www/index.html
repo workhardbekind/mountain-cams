@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Mountain Cams</title>
 <meta name="theme-color" content="#141415">
@@ -78,6 +78,47 @@ dialog::backdrop{background:rgba(5,9,13,.82)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 footer{max-width:1500px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}}
+/* touch devices: no hover lift, bigger tap targets */
+@media (hover:none){.tile:hover{transform:none}.tile:active{transform:scale(.985)}}
+@media (pointer:coarse){.chip,.iconbtn,.x{min-height:40px}.star{font-size:22px;padding:6px 6px 6px 0}}
+/* tablets */
+@media (max-width:1024px){
+  .tile,.chip,.iconbtn{backdrop-filter:none}
+  .bar{padding:12px 16px}
+  main{padding:8px 16px 60px}
+  footer{padding:0 16px 40px}
+}
+@media (min-width:641px) and (max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phones */
+@media (max-width:640px){
+  .bar{padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));gap:8px 10px}
+  h1{font-size:16px;flex:1;min-width:0}
+  #snowbtn{order:2}
+  .chips{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:8px 14px;font-size:14px}
+  .meta{order:4;width:100%;font-size:12px}
+  main{padding:0 max(12px,env(safe-area-inset-right)) 48px max(12px,env(safe-area-inset-left))}
+  section{margin-top:22px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rh{gap:4px 8px}
+  .rh h2{font-size:16px}
+  .rh a{font-size:14px;padding:6px 0}
+  .wx{margin:0 0 10px;font-size:14px}
+  .cap{padding:10px 12px;font-size:15px}
+  footer{padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+}
+/* phones in either orientation: the live player takes the whole screen */
+@media (max-width:640px),(max-height:520px){
+  dialog{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  dialog[open]{display:flex;flex-direction:column}
+  .dh{padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:8px}
+  .dh b,.dh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .x{padding:8px 14px;font-size:15px}
+  .frame{flex:1;min-height:0;aspect-ratio:auto;max-height:none;display:grid;place-items:center;padding-bottom:env(safe-area-inset-bottom)}
+  .frame iframe{aspect-ratio:16/9;height:auto;max-height:100%}
+}
+@media (max-height:520px) and (orientation:landscape){header{position:static}}
 </style>
 </head>
 <body>
