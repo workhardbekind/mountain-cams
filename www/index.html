@@ -16,7 +16,14 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter","Segoe UI",system-ui,-apple-system,sans-serif}
-header{position:sticky;top:0;z-index:5;background:rgba(20,20,21,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;--cloud:rgba(92,99,112,.80);--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V10Q228 26 210 14Q196 30 172 16Q160 24 146 13Q128 30 104 15Q92 25 78 13Q60 28 38 14Q22 26 0 10Z'/%3E%3C/svg%3E");
+  background:linear-gradient(rgba(150,158,172,.78),var(--cloud));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:28px;pointer-events:none;background:var(--cloud);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  -webkit-mask:var(--edge) repeat-x 0 0/240px 28px;mask:var(--edge) repeat-x 0 0/240px 28px}
+header .meta{color:#dfe4ea}
+header .chip,header .iconbtn{background:rgba(20,20,21,.38);border-color:transparent}
+header .chip[aria-pressed=true]{background:#fff;color:#141415}
+main{padding-top:22px}
 .bar{max-width:1500px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 h1{font-size:18px;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:10px;font-weight:650}
 h1 svg{width:26px;height:26px}
