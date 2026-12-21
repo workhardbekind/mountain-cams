@@ -87,6 +87,8 @@ dialog::backdrop{background:rgba(5,9,13,.82)}
 .frame{aspect-ratio:16/9;max-height:82vh;width:100%;background:#000}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 footer{max-width:1500px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px}
+.kofi{display:flex;align-items:center;gap:8px;width:max-content;margin-top:16px;min-height:40px;padding:0 16px;border-radius:8px;background:#72a4f2;color:#141415;font-size:14px;font-weight:600;text-decoration:none}
+.kofi:hover{background:#8db6f6}.kofi:focus-visible{outline:2px solid #f2f2f3;outline-offset:2px}.kofi img{height:18px;width:auto}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}}
 /* touch devices: no hover lift, bigger tap targets */
 @media (hover:none){.tile:hover{transform:none}.tile:active{transform:scale(.985)}}
@@ -160,7 +162,9 @@ if(location.hostname==='skicams.workhardbekind.com'){
   <button class="iconbtn" id="snowbtn" aria-pressed="true" title="Toggle snowfall"><svg class="ic"><use href="#i-flake"/></svg>Snow</button>
 </div></header>
 <main id="main"></main>
-<footer>Snapshots refresh every 60 seconds. Select a camera for the live feed. Feeds belong to the resorts and their camera providers. Temperature and forecast snowfall are model estimates from Open-Meteo. Open trail counts come from OnTheSnow and can lag the resorts' own reports.</footer>
+<footer>Snapshots refresh every 60 seconds. Select a camera for the live feed. Feeds belong to the resorts and their camera providers. Temperature and forecast snowfall are model estimates from Open-Meteo. Open trail counts come from OnTheSnow and can lag the resorts' own reports.
+  <a class="kofi" href="https://ko-fi.com/H2H71MN379" target="_blank" rel="noopener noreferrer"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="">Support me on Ko-fi</a>
+</footer>
 
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh"><b id="dt"></b><span id="ds"></span><span class="sp"></span>
