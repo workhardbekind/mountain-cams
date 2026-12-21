@@ -16,6 +16,8 @@ RESORTS = {
     'whitetail':   'pennsylvania/whitetail-resort',
     'liberty':     'pennsylvania/liberty',
     'roundtop':    'pennsylvania/roundtop-mountain-resort',
+    'sevensprings': 'pennsylvania/seven-springs',
+    'jackfrost':   'pennsylvania/jack-frost',
     'wisp':        'maryland/wisp',
     'bryce':       'virginia/bryce-resort',
     'massanutten': 'virginia/massanutten',
