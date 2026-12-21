@@ -6,9 +6,9 @@ A single-page dashboard that puts the live mountain cameras for Mid-Atlantic ski
 
 ## What it shows
 
-- 38 cameras across 15 resorts in Pennsylvania, Maryland, Virginia and West Virginia:
-  Whitetail, Liberty Mountain, Roundtop, Seven Springs, Laurel Mountain, Jack Frost, Wisp, Bryce,
-  Massanutten, Wintergreen, The Homestead, Timberline, Canaan Valley, Snowshoe and Winterplace.
+- 40 cameras across 16 resorts in Pennsylvania, Maryland, Virginia and West Virginia:
+  Whitetail, Liberty Mountain, Roundtop, Seven Springs, Hidden Valley, Laurel Mountain, Jack Frost,
+  Wisp, Bryce, Massanutten, Wintergreen, The Homestead, Timberline, Canaan Valley, Snowshoe and Winterplace.
 - A snapshot per camera that refreshes every 60 seconds. Select a tile for the live player;
   the arrow keys step between cameras.
 - Current temperature and the next five days of forecast snowfall for each resort, from
@@ -25,7 +25,7 @@ camera provider's own player and hotlinks its snapshot image, so the feeds stay 
 
 | Provider | Resorts |
 |---|---|
-| Brownrice | Whitetail, Liberty Mountain, Roundtop, Seven Springs, Laurel Mountain, Jack Frost |
+| Brownrice | Whitetail, Liberty Mountain, Roundtop, Seven Springs, Hidden Valley, Laurel Mountain, Jack Frost |
 | ResortCams | Wisp, Bryce, Massanutten, Wintergreen, The Homestead, Timberline, Snowshoe, Winterplace |
 | IPCamLive | Canaan Valley |
 
