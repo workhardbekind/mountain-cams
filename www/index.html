@@ -132,18 +132,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
 }
 @media (max-height:520px) and (orientation:landscape){header{position:static}}
 </style>
-<script>
-/* Google Analytics: only on the live site, with ad features off */
-if(location.hostname==='skicams.workhardbekind.com'){
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js',new Date());
-  gtag('config','G-DFH57RDYLF',{allow_google_signals:false,allow_ad_personalization_signals:false});
-  var ga=document.createElement('script');ga.async=true;
-  ga.src='https://www.googletagmanager.com/gtag/js?id=G-DFH57RDYLF';
-  document.head.appendChild(ga);
-}
-</script>
+<!-- Optional analytics: www/analytics.js is not in this repository -->
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

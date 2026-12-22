@@ -1,4 +1,5 @@
-﻿www/bg.webp
+www/bg.webp
 *.bak*
 www/conditions.json
 www/*.tmp
+www/analytics.js
