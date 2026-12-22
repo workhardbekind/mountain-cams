@@ -15,6 +15,8 @@ A single-page dashboard that puts the live mountain cameras for Mid-Atlantic ski
   [Open-Meteo](https://open-meteo.com/) (model estimates, refreshed every 15 minutes).
 - How much of each resort is open: the percentage and count of open trails (lifts where a resort
   gives no trail count), or the opening date before the season starts. See "Percent open" below.
+- Filters for open or closed resorts and for a minimum percentage open. Resorts with no recent
+  report match neither.
 - Region filters, favorites (kept in the browser) and an optional snowfall animation.
 
 ## How it works
