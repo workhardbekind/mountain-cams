@@ -246,7 +246,7 @@ let WX = {};
 async function loadWx(){
   const ids = RESORTS.map(r=>r.id).filter(id=>GEO[id]);
   const u = 'https://api.open-meteo.com/v1/forecast?latitude='+ids.map(i=>GEO[i][0])+'&longitude='+ids.map(i=>GEO[i][1])
-    +'&current=temperature_2m,relative_humidity_2m&daily=snowfall_sum&forecast_days=5&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York';
+    +'&current=temperature_2m,relative_humidity_2m&daily=snowfall_sum&forecast_days=7&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York';
   try{
     const d = [].concat(await (await fetch(u,{referrerPolicy:'no-referrer'})).json());
     ids.forEach((id,i)=>{ const x=d[i]; if(!x||!x.current) return;
@@ -278,7 +278,7 @@ function openBit(c){
 function paintWx(){
   document.querySelectorAll('.wx[data-id]').forEach(n=>{ const w=WX[n.dataset.id], bits=openBit(COND[n.dataset.id]);
     if(w){ const s = w.snow<0.05 ? '0' : w.snow.toFixed(1);
-      bits.push(el('span',{class:w.t<=32?'cold':''},ic('temp'),'Now ',el('b',{text:w.t+'°F'})), ...(w.h==null?[]:[el('span',{},ic('drop'),'Humidity ',el('b',{text:Math.round(w.h)+'%'}))]), el('span',{},ic('flake'),'Next 5 days ',el('b',{text:s+'″ snow'}))); }
+      bits.push(el('span',{class:w.t<=32?'cold':''},ic('temp'),'Now ',el('b',{text:w.t+'°F'})), ...(w.h==null?[]:[el('span',{},ic('drop'),'Humidity ',el('b',{text:Math.round(w.h)+'%'}))]), el('span',{},ic('flake'),'Next 7 days ',el('b',{text:s+'″ snow'}))); }
     if(bits.length) n.replaceChildren(...bits); });
 }
 setInterval(loadWx, 15*60000); setInterval(loadCond, 10*60000);

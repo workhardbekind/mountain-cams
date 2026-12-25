@@ -11,7 +11,7 @@ A single-page dashboard that puts the live mountain cameras for Mid-Atlantic ski
   Wisp, Bryce, Massanutten, Wintergreen, The Homestead, Timberline, Canaan Valley, Snowshoe and Winterplace.
 - A snapshot per camera that refreshes every 60 seconds. Select a tile for the live player;
   the arrow keys step between cameras.
-- Current temperature and the next five days of forecast snowfall for each resort, from
+- Current temperature and the next seven days of forecast snowfall for each resort, from
   [Open-Meteo](https://open-meteo.com/) (model estimates, refreshed every 15 minutes).
 - How much of each resort is open: the percentage and count of open trails (lifts where a resort
   gives no trail count), or the opening date before the season starts. See "Percent open" below.
